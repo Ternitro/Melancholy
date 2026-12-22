@@ -42,17 +42,17 @@ jobs:
         with:
           path: dist
 
-      - name: Publish dist to gh-pages branch
+      - name: Publish build output to dist branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           cp -a dist /tmp/site-dist
-          git fetch origin gh-pages:gh-pages 2>/dev/null || true
-          if git show-ref --verify --quiet refs/heads/gh-pages; then
-            git checkout gh-pages
+          git fetch origin dist:dist 2>/dev/null || true
+          if git show-ref --verify --quiet refs/heads/dist; then
+            git checkout dist
           else
-            git checkout --orphan gh-pages
+            git checkout --orphan dist
           fi
           git rm -rf --ignore-unmatch -q .
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
@@ -65,7 +65,7 @@ jobs:
             echo "No changes to publish"
           else
             git commit -m "deploy: ${GITHUB_SHA}"
-            git push origin gh-pages
+            git push origin dist
           fi
 
   deploy:

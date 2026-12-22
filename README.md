@@ -240,17 +240,17 @@ GitHub Pages 地址规则（`<username>` 为 GitHub 用户名；项目页路径�
 
 ### 服务器部署：直接拉取构建产物分支
 
-每次推送到 `main`，[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) 构建完成后，除了发布到 GitHub Pages，还会把 `dist/` 里的网站文件推送到 **`gh-pages`** 分支（文件直接位于分支根目录，并附带 `.nojekyll`），不包含源码。
+每次推送到 `main`，[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) 构建完成后，除了发布到 GitHub Pages，还会把 `dist/` 里的网站文件推送到 **`dist`** 分支（文件直接位于分支根目录，并附带 `.nojekyll`），不包含源码。
 
 服务器或宝塔面板可以只拉这个分支：
 
 ```bash
 # 首次拉取
-git clone -b gh-pages --depth 1 git@github.com:Ternitro/Melancholy.git site
+git clone -b dist --depth 1 git@github.com:Ternitro/Melancholy.git site
 
 # 后续更新
 cd site
-git pull --ff-only origin gh-pages
+git pull --ff-only origin dist
 ```
 
 把 Web 服务器的站点根目录指向 `site/` 即可。该分支每次由工作流自动提交构建产物，不会把源码和文章文件带进去。
