@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e3a3d"/><stop offset="1" stop-color="#155e5a"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#sea)"/>
+  <g fill="none" stroke="#9fe3d3" stroke-opacity=".28" stroke-width="1.4">
+    <path d="M-20 330c120-40 200 20 320 0s220-60 340-16 180 36 260 8"/>
+    <path d="M-20 370c120-40 200 20 320 0s220-60 340-16 180 36 260 8"/>
+    <path d="M-20 410c120-40 200 20 320 0s220-60 340-16 180 36 260 8"/>
+  </g>
+  <g fill="#9fe3d3">
+    <ellipse cx="190" cy="250" rx="96" ry="34" fill-opacity=".22"/><ellipse cx="500" cy="222" rx="132" ry="46" fill-opacity=".18"/><ellipse cx="682" cy="268" rx="88" ry="22" fill-opacity=".25"/>
+  </g>
+  <circle cx="190" cy="250" r="7" fill="#e7a1b5"/><circle cx="500" cy="222" r="9" fill="#ffd98a"/><circle cx="682" cy="268" r="5" fill="#fff"/>
+  <text x="88" y="116" font-family="'Maple Mono',ui-monospace,Consolas,monospace" font-size="15" letter-spacing="4" fill="#9fe3d3">ASTRO · ISLANDS</text>
+  <text x="88" y="182" font-family="'SourceHanSerifCN-Regular','Source Han Serif SC','Noto Serif CJK SC','Songti SC','SimSun',serif" font-size="58" fill="#f2fbf8">让页面该静的地方静下来</text>
+</svg>

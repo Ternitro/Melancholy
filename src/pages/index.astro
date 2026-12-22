@@ -1,0 +1,99 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import Icon from '~/components/astro/Icon.astro'
+import WritingHeatmap from '~/components/solid/WritingHeatmap'
+import ProgressStats from '~/components/solid/ProgressStats'
+import { SITE, PROFILE, AUTHOR_LINKS, SITE_FEATURES, withBase } from '~/config'
+import { getPostCards } from '~/lib/posts'
+import { buildWritingHeatmap, heatmapKey } from '~/lib/heatmap'
+
+const cards = await getPostCards()
+const heat = buildWritingHeatmap(cards)
+const heatPosts = cards.map(({ slug, title, pubDate, words }) => ({ slug, title, pubDate, words }))
+const today = heatmapKey(new Date())
+const recent = cards.slice(0, SITE_FEATURES.recentWriting)
+---
+
+<BaseLayout title="首页" description={SITE.description}>
+  <div class="home-page">
+    <h1 class="sr-only">{SITE.brand}</h1>
+
+    <section class="blog-profile" aria-labelledby="blog-profile-name">
+      <div class="blog-profile__top">
+        <a class="blog-profile__identity" href={withBase('/about/')}>
+          <div class="blog-profile__heading">
+            <h2 id="blog-profile-name">{SITE.displayName}</h2>
+            <span class="blog-profile__mbti">{PROFILE.mbti}</span>
+          </div>
+          <span class="blog-profile__avatar" aria-hidden="true">
+            <img src={withBase(PROFILE.avatar)} width="56" height="56" alt="" />
+          </span>
+        </a>
+        <a class="blog-profile__rss" href={withBase('/rss.xml')}>
+          <span>订阅 RSS</span>
+          <span class="blog-profile__arrow">
+            <Icon name="arrowUpRight" size={13} />
+          </span>
+        </a>
+      </div>
+      <div class="blog-profile__details">
+        <nav class="blog-profile__social" aria-label="联系与社交媒体">
+          {AUTHOR_LINKS.map((link) => (
+            <a
+              href={link.href}
+              title={link.label}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('mailto:') || link.href.startsWith('/') ? undefined : 'me noopener noreferrer'}
+            >
+              <Icon name={link.icon} size={15} />
+              <span class="sr-only">{link.label}</span>
+            </a>
+          ))}
+        </nav>
+        <p class="blog-profile__motto">{PROFILE.motto}</p>
+      </div>
+    </section>
+
+    {heat && <WritingHeatmap client:idle posts={heatPosts} today={today} />}
+
+    <ProgressStats client:visible />
+
+    <section class="recent-writing" aria-labelledby="recent-writing-title">
+      <header class="home-section-header">
+        <h2 id="recent-writing-title">近期笔墨</h2>
+        <div class="home-section-header__aside">
+          <a href={withBase('/blogs/')}>全部文稿</a>
+        </div>
+      </header>
+      {recent.length > 0 ? (
+        <ol class="recent-writing__timeline">
+          {recent.map((post, index) => (
+            <li class="recent-writing__item">
+              <span class="recent-writing__number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div class="recent-writing__content">
+                <a class="recent-writing__link" href={withBase(`/blogs/${post.slug}/`)}>
+                  {post.title}
+                </a>
+                <p class="recent-writing__category">
+                  文稿 · {post.categories.join(' / ')}
+                  {post.pinned && (
+                    <span class="post-pin" title="置顶文章">
+                      置顶
+                    </span>
+                  )}
+                </p>
+              </div>
+              <time class="recent-writing__date" datetime={post.pubDate}>
+                {post.relative}
+              </time>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p>还没有发布文稿。</p>
+      )}
+    </section>
+  </div>
+</BaseLayout>

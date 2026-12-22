@@ -1,0 +1,36 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import Icon from '~/components/astro/Icon.astro'
+import { PROJECTS } from '~/data/projects'
+---
+
+<BaseLayout title="项目" description="">
+  <div class="blog-index-layout">
+    <header class="section-heading">
+      <h1>项目</h1>
+      <p>我的项目与开源实验。</p>
+    </header>
+    <div class="project-groups">
+      {PROJECTS.map((group, index) => (
+        <section class="project-group slide-enter" style={`--enter-stage:${index}`}>
+          <h2 class="project-group__title">{group.category}</h2>
+          <div class="group-grid">
+            {group.items.map((item) => (
+              <a class="group-card" href={item.link} target="_blank" rel="noopener noreferrer">
+                {item.icon && (
+                  <span class="group-card__icon-wrap">
+                    <Icon name={item.icon} size={20} />
+                  </span>
+                )}
+                <span class="group-card__body">
+                  <span class="group-card__title">{item.id}</span>
+                  <span class="group-card__desc">{item.desc}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

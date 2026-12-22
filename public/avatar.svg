@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9bdd8"/>
+      <stop offset=".55" stop-color="#8f7aa6"/>
+      <stop offset="1" stop-color="#4a3b5c"/>
+    </linearGradient>
+    <radialGradient id="h" cx=".3" cy=".25" r=".8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="160" height="160" fill="url(#g)"/>
+  <rect width="160" height="160" fill="url(#h)"/>
+  <g stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round">
+    <path d="M28 22 22 44"/><path d="M54 14 48 36"/><path d="M112 26 106 48"/><path d="M136 18 130 40"/><path d="M146 58 142 74"/>
+  </g>
+  <text x="80" y="112" text-anchor="middle" font-family="'SourceHanSerifCN-Regular','Source Han Serif SC','Noto Serif CJK SC','Songti SC','SimSun',serif" font-size="86" fill="#fff" fill-opacity=".94">M</text>
+</svg>

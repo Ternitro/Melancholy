@@ -1,0 +1,66 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { getPostCards, groupByYear } from '~/lib/posts'
+import { categoryColor } from '~/lib/category-colors'
+import { pad2 } from '~/lib/format'
+import { withBase } from '~/config'
+
+const groups = groupByYear(await getPostCards())
+---
+
+<BaseLayout title="归档" description="">
+  <div class="blog-index-layout">
+    <h1 class="sr-only">归档</h1>
+    <div class="archive-timeline">
+      {groups.map((group, groupIndex) => (
+        <section
+          class="archive-year slide-enter"
+          style={`--enter-stage:${groupIndex}`}
+          aria-labelledby={`archive-${group.year}`}
+        >
+          <header class="archive-year__head">
+            <h2 id={`archive-${group.year}`}>{group.year}</h2>
+            <span class="archive-year__mark" aria-hidden="true" />
+            <p>{group.items.length} 篇文章</p>
+          </header>
+          <ol class="archive-year__posts">
+            {group.items.map((post) => {
+              const color = categoryColor(post.categoryPath)
+              const date = new Date(post.pubDate)
+              const monthDay = `${pad2(date.getUTCMonth() + 1)}-${pad2(date.getUTCDate())}`
+              return (
+                <li
+                  class="archive-post"
+                  style={`--archive-category-light:${color.light};--archive-category-dark:${color.dark}`}
+                >
+                  <time class="archive-post__date" datetime={post.pubDate}>
+                    {monthDay}
+                  </time>
+                  <span class="archive-post__mark" aria-hidden="true" />
+                  <div class="archive-post__headline">
+                    <a class="archive-post__title" href={withBase(`/blogs/${post.slug}/`)}>
+                      {post.title}
+                    </a>
+                    {post.pinned && (
+                      <span class="post-pin" title="置顶文章">
+                        置顶
+                      </span>
+                    )}
+                    <span class="archive-post__category">{post.categories.join(' / ')}</span>
+                  </div>
+                  {post.tags.length > 0 && (
+                    <p class="archive-post__tags">
+                      {post.tags.map((tag) => (
+                        <a href={withBase(`/tags/?tag=${encodeURIComponent(tag)}`)}>#{tag}</a>
+                      ))}
+                    </p>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

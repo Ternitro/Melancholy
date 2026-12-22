@@ -1,0 +1,19 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.astro/
+.pnpm-store/
+
+# 锁文件与自动生成内容
+pnpm-lock.yaml
+public/
+src/content/
+src/data/
+
+# 文档与配置（保持手写排版）
+*.md
+docs/
+
+# 其他
+*.log
+.DS_Store

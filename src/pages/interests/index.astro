@@ -1,0 +1,34 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import Icon from '~/components/astro/Icon.astro'
+import { getInterests } from '~/lib/posts'
+import { withBase } from '~/config'
+import type { IconName } from '~/config'
+
+const interests = await getInterests()
+---
+
+<BaseLayout title="拾趣" description="">
+  <div class="blog-index-layout">
+    <header class="section-heading">
+      <h1>拾趣</h1>
+      <p>日常在用的设备、看过的书影游，与收藏的好奇心。</p>
+    </header>
+    <div class="interests-index__list">
+      {interests.map((interest) => (
+        <a class="interest-row" href={withBase(`/interests/${interest.id}/`)}>
+          {interest.icon && (
+            <span class="interest-row__icon">
+              <Icon name={interest.icon as IconName} size={17} />
+            </span>
+          )}
+          <span class="interest-row__title">{interest.title}</span>
+          <span class="interest-row__desc">{interest.description}</span>
+          <span class="interest-row__arrow">
+            <Icon name="arrowUpRight" size={15} />
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import WritingStudio from '~/components/solid/WritingStudio'
+import '~/styles/prose.css'
+import '~/styles/studio.css'
+import { getPostCards, categoryPathsOf } from '~/lib/posts'
+
+const cards = await getPostCards()
+const categories = categoryPathsOf(cards).sort((a, b) => a.localeCompare(b, 'zh'))
+---
+
+<BaseLayout title="写作台" description="在浏览器里写 Markdown，按博客排版实时预览。" math>
+  <WritingStudio client:load categories={categories} />
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { FRIEND_GROUPS, FRIEND_APPLY_INFO } from '~/data/friends'
+import { AUTHOR_LINKS, SITE } from '~/config'
+
+const github = AUTHOR_LINKS.find((item) => item.icon === 'github')?.href ?? 'https://github.com/'
+const mail = AUTHOR_LINKS.find((item) => item.icon === 'mail')?.href ?? 'mailto:iiieta@qq.com'
+---
+
+<BaseLayout title="友链" description="">
+  <div class="blog-index-layout">
+    <header class="section-heading">
+      <h1>友链</h1>
+      <p>一些常去逛逛的站点，和互相留下链接的朋友们。</p>
+    </header>
+
+    {FRIEND_GROUPS.map((group) => (
+      <section class="friends-group" aria-labelledby={`friends-${group.title}`}>
+        <h2 id={`friends-${group.title}`} class="friends-group__title">
+          {group.title}
+        </h2>
+        <p class="friends-group__desc">{group.description}</p>
+        <div class="group-grid">
+          {group.items.map((friend) => (
+            <a class="group-card friend-card" href={friend.href} target="_blank" rel="noopener noreferrer">
+              <span
+                class="friend-card__avatar"
+                aria-hidden="true"
+                style={`background: linear-gradient(135deg, hsl(${friend.hue} 52% 64%), hsl(${friend.hue + 28} 46% 46%))`}
+              >
+                {friend.initial}
+              </span>
+              <span class="group-card__body">
+                <span class="group-card__title">{friend.name}</span>
+                <span class="group-card__desc">{friend.desc}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="friends-apply" id="apply" aria-labelledby="friends-apply-title">
+      <header class="section-heading">
+        <h2 id="friends-apply-title">申请友链</h2>
+        <p>欢迎交换友链：请先在贵站添加本站信息，再通过邮件或 GitHub 告诉我。</p>
+      </header>
+      <div class="friends-apply__grid">
+        <ol class="friends-apply__steps">
+          <li>站点以原创内容为主，可以正常访问，并且还在持续更新。</li>
+          <li>在贵站友链区域添加上我的站点，信息可以直接使用右侧的模板。</li>
+          <li>
+            通过 <a href={mail}>邮件</a> 或{' '}
+            <a href={github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>{' '}
+            留言，告诉我你的站名、地址和一句介绍。
+          </li>
+          <li>看到后我会尽快回访并添加，一般不超过一周。</li>
+        </ol>
+        <div class="friends-apply__code">
+          <div class="friends-apply__code-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <span>friend-link.yml</span>
+          </div>
+          <pre>{FRIEND_APPLY_INFO}</pre>
+        </div>
+      </div>
+      <p class="friends-apply__note">
+        本站信息：{SITE.displayName} · {SITE.description}
+      </p>
+    </section>
+  </div>
+</BaseLayout>

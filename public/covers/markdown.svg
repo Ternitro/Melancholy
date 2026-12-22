@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#f5f1e8"/>
+  <rect x="0" y="0" width="800" height="450" fill="none"/>
+  <g stroke="#c9bfae" stroke-width="1" stroke-opacity=".7"><path d="M40 96h720M40 140h720M40 184h720M40 228h720M40 272h720M40 316h720M40 360h720"/></g>
+  <path d="M112 40v380" stroke="#c05a5a" stroke-width="1.5" stroke-opacity=".55"/>
+  <g fill="#3a342b" fill-opacity=".78">
+    <rect x="140" y="103" width="300" height="14" rx="3"/><rect x="140" y="147" width="440" height="14" rx="3"/><rect x="140" y="191" width="230" height="14" rx="3"/>
+    <rect x="140" y="245" width="380" height="14" rx="3" fill="#ad526c"/><rect x="140" y="289" width="330" height="14" rx="3"/><rect x="140" y="333" width="410" height="14" rx="3"/>
+  </g>
+  <text x="596" y="62" font-family="'Maple Mono',ui-monospace,Consolas,monospace" font-size="15" letter-spacing="3" fill="#8a7a63"># MARKDOWN → RSS</text>
+  <text x="600" y="106" font-family="'SourceHanSerifCN-Regular','Source Han Serif SC','Noto Serif CJK SC','Songti SC','SimSun',serif" font-size="36" fill="#3a342b">正文即数据</text>
+</svg>

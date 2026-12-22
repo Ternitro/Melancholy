@@ -1,0 +1,24 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import BlogBrowser from '~/components/solid/BlogBrowser'
+import { getPostCards } from '~/lib/posts'
+import { SITE_FEATURES } from '~/config'
+
+const posts = await getPostCards()
+---
+
+<BaseLayout title="文稿" description="全部文稿：按分类、标签与时间整理。">
+  <script is:inline>
+    if (/[?&](category|tag|page)=/.test(location.search) || location.hash.length > 1) {
+      document.documentElement.dataset.blogResolving = ''
+    }
+  </script>
+  <style is:inline>
+    html[data-blog-resolving] .blog-browser {
+      opacity: 0;
+    }
+  </style>
+  <div class="blog-index-layout">
+    <BlogBrowser client:load posts={posts} pageSize={SITE_FEATURES.pageSize} />
+  </div>
+</BaseLayout>

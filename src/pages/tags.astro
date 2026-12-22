@@ -1,0 +1,24 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import TagDirectory from '~/components/solid/TagDirectory'
+import { getPostCards } from '~/lib/posts'
+import { SITE_FEATURES } from '~/config'
+
+const posts = await getPostCards()
+---
+
+<BaseLayout title="标签" description="按标签浏览全部文章">
+  <script is:inline>
+    if (/[?&](tag|page)=/.test(location.search)) {
+      document.documentElement.dataset.blogResolving = ''
+    }
+  </script>
+  <style is:inline>
+    html[data-blog-resolving] .tag-directory {
+      opacity: 0;
+    }
+  </style>
+  <div class="blog-index-layout">
+    <TagDirectory client:load posts={posts} pageSize={SITE_FEATURES.pageSize} />
+  </div>
+</BaseLayout>

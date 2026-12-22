@@ -1,0 +1,148 @@
+---
+import katexCssUrl from 'katex/dist/katex.min.css?url'
+import '~/styles/global.css'
+import { SITE, AUTHOR_LINKS, ANNOUNCEMENT, ANALYTICS, withBase, stripBase, absoluteUrl } from '~/config'
+import { getPostCards, buildCategoryTree, flattenCategories, getInterests } from '~/lib/posts'
+import SiteNav from '~/components/solid/SiteNav'
+import Footer from '~/components/astro/Footer.astro'
+import Announcement from '~/components/solid/Announcement'
+
+interface Props {
+  title?: string
+  description?: string
+  ogType?: string
+  /** 页面是否包含数学公式：只在需要时引入 KaTeX 样式与字体 */
+  math?: boolean
+}
+
+const { title, description = SITE.description, ogType = 'website', math = false } = Astro.props
+
+const pageTitle = title ? `${title} - ${SITE.title}` : SITE.title
+const canonical = absoluteUrl(stripBase(Astro.url.pathname))
+const ogImage = absoluteUrl(SITE.ogImage)
+
+// 供顶栏下拉使用：分类与各分类最近文章、拾趣条目
+const cards = await getPostCards()
+const categories = flattenCategories(buildCategoryTree(cards))
+const interests = await getInterests()
+const navInterests = interests.map(({ id, title: t, description: d, icon }) => ({
+  id,
+  title: t,
+  description: d,
+  icon,
+}))
+const github = AUTHOR_LINKS.find((item) => item.icon === 'github')?.href ?? 'https://github.com/'
+const umami = ANALYTICS.umami
+const umamiEnabled = umami.enabled && Boolean(umami.websiteId && umami.scriptUrl)
+---
+
+<!doctype html>
+<html
+  lang={SITE.lang}
+  data-announcement-key={ANNOUNCEMENT.dismissible ? `melancholy:announcement:${ANNOUNCEMENT.id}` : undefined}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href={withBase('/rss.xml')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    {umamiEnabled && (
+      <script
+        is:inline
+        defer
+        src={umami.scriptUrl}
+        data-website-id={umami.websiteId}
+        data-host-url={umami.hostUrl || undefined}
+        data-domains={umami.domains || undefined}
+      />
+    )}
+    {math && <link rel="stylesheet" href={katexCssUrl} />}
+    <link rel="preload" href={withBase('/fonts/Inter-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href={withBase('/fonts/SourceHanSerifCN-Regular.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+
+    {/* 首屏前确定主题与点缀配色，避免亮暗闪烁 */}
+    <script is:inline>
+      ;(function () {
+        try {
+          var root = document.documentElement
+          var saved = localStorage.getItem('theme')
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) root.classList.add('dark')
+          var accent = localStorage.getItem('accent')
+          if (accent && accent !== 'rose') root.dataset.accentPalette = accent
+          var annKey = root.dataset.announcementKey
+          if (annKey && localStorage.getItem(annKey) === '1') root.dataset.announcementDismissed = ''
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      跳到正文
+    </a>
+
+    <SiteNav
+      client:load
+      pathname={stripBase(Astro.url.pathname)}
+      brand={SITE.brand}
+      github={github}
+      totalPosts={cards.length}
+      categories={categories}
+      interests={navInterests}
+    />
+
+    <main id="main" class="site-main">
+      {ANNOUNCEMENT.enabled && <Announcement client:load />}
+      <slot />
+    </main>
+
+    <Footer />
+
+    {/* 指针操作时不显示键盘焦点环，键盘操作时恢复 */}
+    <script is:inline>
+      document.addEventListener(
+        'pointerdown',
+        function () {
+          document.documentElement.dataset.inputMethod = 'pointer'
+        },
+        { capture: true },
+      )
+      document.addEventListener(
+        'keydown',
+        function (event) {
+          if (
+            !event.metaKey &&
+            !event.ctrlKey &&
+            !event.altKey &&
+            !['Shift', 'Control', 'Alt', 'Meta'].includes(event.key)
+          ) {
+            delete document.documentElement.dataset.inputMethod
+          }
+        },
+        { capture: true },
+      )
+    </script>
+  </body>
+</html>

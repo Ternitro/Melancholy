@@ -1,0 +1,178 @@
+---
+import { render } from 'astro:content'
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import '~/styles/prose.css'
+import Toc from '~/components/solid/Toc'
+import PostBackLink from '~/components/solid/PostBackLink'
+import PostActions from '~/components/solid/PostActions'
+import Comments from '~/components/solid/Comments'
+import ContentEnhance from '~/components/solid/ContentEnhance'
+import Icon from '~/components/astro/Icon.astro'
+import { getPublishedEntries, getPostCards, toPostCard } from '~/lib/posts'
+import { formatCnDate } from '~/lib/format'
+import { SITE, CONTENT_LICENSE, PROFILE, COMMENTS, MARKDOWN_FEATURES, withBase, absoluteUrl } from '~/config'
+
+export async function getStaticPaths() {
+  const entries = await getPublishedEntries()
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }))
+}
+
+const { entry } = Astro.props
+const { Content, headings } = await render(entry)
+const card = toPostCard(entry)
+const cards = await getPostCards()
+const index = cards.findIndex((item) => item.slug === entry.id)
+const newer = index > 0 ? cards[index - 1] : undefined
+const older = index >= 0 && index < cards.length - 1 ? cards[index + 1] : undefined
+
+const tocHeadings = headings
+  .filter((heading) => heading.depth >= 2 && heading.depth <= 4)
+  .map((heading) => ({ depth: heading.depth, slug: heading.slug, text: heading.text }))
+
+const pubIso = entry.data.pubDate.toISOString()
+const modDate = entry.data.lastModDate ?? entry.data.pubDate
+const modIso = modDate.toISOString()
+const hasCover = Boolean(entry.data.cover)
+const permalink = absoluteUrl(`/blogs/${entry.id}/`)
+const hasInteractiveContent = Boolean(
+  MARKDOWN_FEATURES.mermaid || MARKDOWN_FEATURES.infographic || MARKDOWN_FEATURES.quiz,
+)
+// 只有正文使用 $...$ / $$...$$ 时才引入 KaTeX 样式
+const hasMath = /\$[^$\n]+\$|\$\$/.test(entry.body ?? '')
+---
+
+<BaseLayout title={card.title} description={card.description} ogType="article" math={hasMath}>
+  <header class:list={['page-header prose post-header mx-auto', hasCover && 'post-header--with-hero']}>
+    <div class="post-topbar">
+      <PostBackLink client:load />
+      <PostActions client:load src={withBase(`/blogs/${entry.id}.md`)} />
+    </div>
+    {hasCover ? <h1 class="sr-only">{card.title}</h1> : <h1 class="page-title">{card.title}</h1>}
+
+    <div class:list={['post-meta', hasCover && 'post-meta--with-cover']}>
+      <div class="post-meta__row post-meta__row--dates">
+        <span class="post-meta__stat">
+          <Icon name="calendar" />
+          <span>
+            发布于 <time datetime={pubIso}>{formatCnDate(entry.data.pubDate)}</time>
+          </span>
+        </span>
+        <span class="post-meta__stat">
+          <Icon name="history" />
+          <span>
+            更新于 <time datetime={modIso}>{formatCnDate(modDate)}</time>
+          </span>
+        </span>
+      </div>
+      <div class="post-meta__row post-meta__row--stats">
+        <span class="post-meta__stat">
+          <Icon name="archive" />
+          <a class="post-meta__category" href={withBase(`/blogs/?category=${encodeURIComponent(card.categoryPath)}`)}>
+            {card.categories.join(' / ')}
+          </a>
+        </span>
+        {card.pinned && (
+          <span class="post-pin" title="置顶文章">
+            置顶
+          </span>
+        )}
+        <span class="post-meta__stat">
+          <Icon name="pen" />
+          <span>{card.words} 字</span>
+        </span>
+        <span class="post-meta__stat">
+          <Icon name="timer" />
+          <span>{card.minutes} 分钟</span>
+        </span>
+        {card.tags.length > 0 && (
+          <span class="post-meta__tags">
+            <Icon name="tag" />
+            <span class="tag-links">
+              {card.tags.map((tag) => (
+                <a class="tag-link" href={withBase(`/tags/?tag=${encodeURIComponent(tag)}`)}>
+                  #{tag}
+                </a>
+              ))}
+            </span>
+          </span>
+        )}
+      </div>
+    </div>
+
+    {hasCover && (
+      <section class="post-hero" aria-label={card.title}>
+        <img
+          class="post-hero__image"
+          src={withBase(entry.data.cover ?? '')}
+          alt={entry.data.coverAlt ?? ''}
+          width="1200"
+          height="675"
+        />
+        <div class="post-hero__content">
+          <div class="post-hero__title-row">
+            <img class="post-hero__avatar" src={withBase(PROFILE.avatar)} alt="" width="40" height="40" />
+            <p class="post-hero__title">{card.title}</p>
+          </div>
+          {card.description && <p class="post-hero__subtitle">{card.description}</p>}
+        </div>
+      </section>
+    )}
+  </header>
+
+  <article class="slide-enter-content prose markdown-content mx-auto post-content">
+    {entry.data.toc && <Toc client:visible headings={tocHeadings} />}
+    <Content />
+  </article>
+
+  {COMMENTS.enabled && (
+    <section class="post-comments prose mx-auto" id="comments" aria-label="评论">
+      <h2 class="post-comments__title">评论</h2>
+      <Comments client:load />
+    </section>
+  )}
+
+  {hasInteractiveContent && <ContentEnhance client:idle />}
+
+  <section class="post-copyright" aria-label="版权信息">
+    <p class="post-copyright__title">{card.title}</p>
+    <p>
+      本文作者：<a href={withBase('/about/')}>{SITE.displayName}</a> · 发布于 {formatCnDate(entry.data.pubDate)}
+    </p>
+    <p>
+      版权声明：本文采用
+      <a href={CONTENT_LICENSE.href} target="_blank" rel="noopener noreferrer">
+        {CONTENT_LICENSE.label}
+      </a>
+      许可协议，转载请注明出处。
+    </p>
+    <p>
+      永久链接：<a href={permalink}>{permalink}</a>
+    </p>
+  </section>
+
+  <nav class="post-nav" aria-label="上下篇">
+    {newer ? (
+      <a class="post-nav__item" href={withBase(`/blogs/${newer.slug}/`)}>
+        <span class="post-nav__label">
+          <Icon name="arrowLeft" size={13} /> 上一篇
+        </span>
+        <span class="post-nav__title">{newer.title}</span>
+      </a>
+    ) : (
+      <span class="post-nav__spacer" />
+    )}
+    {older ? (
+      <a class="post-nav__item post-nav__item--next" href={withBase(`/blogs/${older.slug}/`)}>
+        <span class="post-nav__label">
+          下一篇 <Icon name="arrowRight" size={13} />
+        </span>
+        <span class="post-nav__title">{older.title}</span>
+      </a>
+    ) : (
+      <span class="post-nav__spacer" />
+    )}
+  </nav>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import { FOOTER, SITE } from '~/config'
+
+const tokens: Record<string, string> = {
+  year: String(new Date().getFullYear()),
+  name: SITE.displayName,
+  title: SITE.title,
+  author: SITE.author,
+}
+const fill = (value: string) => value.replace(/\{(year|name|title|author)\}/g, (_, key: string) => tokens[key])
+
+type RenderedSegment =
+  { kind: 'text'; text: string; muted: boolean } | { kind: 'link'; label: string; href: string; external: boolean }
+
+const groups: RenderedSegment[][] = !FOOTER.enabled
+  ? []
+  : FOOTER.items
+      .map((group) =>
+        group
+          .map((segment): RenderedSegment =>
+            'href' in segment
+              ? {
+                  kind: 'link',
+                  label: fill(segment.label),
+                  href: segment.href,
+                  external: segment.external ?? /^https?:\/\//i.test(segment.href),
+                }
+              : { kind: 'text', text: fill(segment.text), muted: Boolean(segment.muted) },
+          )
+          .filter((segment) => (segment.kind === 'link' ? segment.label : segment.text).length > 0),
+      )
+      .filter((group) => group.length > 0)
+---
+
+{groups.length > 0 && (
+  <footer class="site-footer slide-enter" style="--enter-stage: 5">
+    <div class="site-footer__inner">
+      {groups.map((group, gi) => (
+        <>
+          {gi > 0 && FOOTER.separator && (
+            <span class="site-footer__mark" aria-hidden="true">
+              {FOOTER.separator}
+            </span>
+          )}
+          <span class="site-footer__group">
+            {group.map((segment, si) => (
+              <>
+                {si > 0 && ' '}
+                {segment.kind === 'link' ? (
+                  <a
+                    class="footer-link"
+                    href={segment.href}
+                    target={segment.external ? '_blank' : undefined}
+                    rel={segment.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {segment.label}
+                  </a>
+                ) : (
+                  <span class={segment.muted ? 'site-footer__muted' : undefined}>{segment.text}</span>
+                )}
+              </>
+            ))}
+          </span>
+        </>
+      ))}
+    </div>
+  </footer>
+)}
