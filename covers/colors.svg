@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6eef7"/><stop offset="1" stop-color="#e5d5ef"/></linearGradient>
+    <radialGradient id="b1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ad526c"/><stop offset="1" stop-color="#ad526c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#476d89"/><stop offset="1" stop-color="#476d89" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d99a3f"/><stop offset="1" stop-color="#d99a3f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#lb)"/>
+  <circle cx="596" cy="160" r="190" fill="url(#b1)"/>
+  <circle cx="690" cy="300" r="190" fill="url(#b2)"/>
+  <circle cx="500" cy="330" r="170" fill="url(#b3)"/>
+  <text x="88" y="84" font-family="'Maple Mono',ui-monospace,Consolas,monospace" font-size="15" letter-spacing="4" fill="#6b4a7a">CSS · COLOR-MIX</text>
+  <text x="88" y="152" font-family="'SourceHanSerifCN-Regular','Source Han Serif SC','Noto Serif CJK SC','Songti SC','SimSun',serif" font-size="56" fill="#241a2e">会呼吸的主题色</text>
+  <text x="88" y="196" font-family="Inter,ui-sans-serif,system-ui,'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" fill="#241a2e" fill-opacity=".62">一套变量，五种点缀，两种明暗</text>
+</svg>

@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="zh-CN" data-announcement-key="melancholy:announcement:welcome-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.5.2"><title>博客特点与功能一览 - Melancholy</title><meta name="description" content="Melancholy 主题模板能做什么：静态生成、交互岛屿、全文搜索、写作台、Markdown 扩展、主题配色与部署能力。"><meta name="author" content="Melancholy"><link rel="canonical" href="https://ternitro.github.io/Melancholy/blogs/blog-features/"><meta name="theme-color" content="#ffffff"><link rel="icon" type="image/svg+xml" href="/Melancholy/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Melancholy" href="/Melancholy/rss.xml"><link rel="sitemap" href="/Melancholy/sitemap-index.xml"><link rel="stylesheet" href="/Melancholy/_astro/katex.min.CD0t_prk.css"><link rel="preload" href="/Melancholy/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/Melancholy/fonts/SourceHanSerifCN-Regular.woff2" as="font" type="font/woff2" crossorigin><meta property="og:title" content="博客特点与功能一览 - Melancholy"><meta property="og:description" content="Melancholy 主题模板能做什么：静态生成、交互岛屿、全文搜索、写作台、Markdown 扩展、主题配色与部署能力。"><meta property="og:type" content="article"><meta property="og:url" content="https://ternitro.github.io/Melancholy/blogs/blog-features/"><meta property="og:site_name" content="Melancholy"><meta property="og:image" content="https://ternitro.github.io/Melancholy/covers/default.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ternitro.github.io/Melancholy/covers/default.svg"><script>
+      ;(function () {
+        try {
+          var root = document.documentElement
+          var saved = localStorage.getItem('theme')
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) root.classList.add('dark')
+          var accent = localStorage.getItem('accent')
+          if (accent && accent !== 'rose') root.dataset.accentPalette = accent
+          var annKey = root.dataset.announcementKey
+          if (annKey && localStorage.getItem(annKey) === '1') root.dataset.announcementDismissed = ''
+        } catch (e) {}
+      })()
+    </script><link rel="stylesheet" href="/Melancholy/_astro/BaseLayout.Br-QldRH.css"><link rel="stylesheet" href="/Melancholy/_astro/prose.5Qt5kBWZ.css"></head><body><a class="skip-link" href="#main">跳到正文</a><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><script>window._$HY||(e=>{let t=e=>e&&e.hasAttribute&&(e.hasAttribute("data-hk")?e:t(e.host&&e.host.nodeType?e.host:e.parentNode));["click", "input"].forEach((o=>document.addEventListener(o,(o=>{if(!e.events)return;let s=t(o.composedPath&&o.composedPath()[0]||o.target);s&&!e.completed.has(s)&&e.events.push([s,o])}))))})(_$HY={events:[],completed:new WeakSet,r:{},fe(){}});</script><!--xs--><astro-island uid="Z1Cydar" data-solid-render-id="s4" component-url="/Melancholy/_astro/SiteNav.S-QYZ_oQ.js" component-export="default" renderer-url="/Melancholy/_astro/client.CYPpLpIF.js" props="{&quot;pathname&quot;:[0,&quot;/blogs/blog-features/&quot;],&quot;brand&quot;:[0,&quot;Melancholy&quot;],&quot;github&quot;:[0,&quot;https://github.com/Ternitro/Melancholy&quot;],&quot;totalPosts&quot;:[0,3],&quot;categories&quot;:[1,[[0,{&quot;name&quot;:[0,&quot;指南&quot;],&quot;fullPath&quot;:[0,&quot;指南&quot;],&quot;depth&quot;:[0,0],&quot;count&quot;:[0,3],&quot;posts&quot;:[1,[[0,{&quot;slug&quot;:[0,&quot;blog-features&quot;],&quot;title&quot;:[0,&quot;博客特点与功能一览&quot;],&quot;dateShort&quot;:[0,&quot;12.21&quot;],&quot;pubDate&quot;:[0,&quot;2026-12-21T00:00:00.000Z&quot;]}],[0,{&quot;slug&quot;:[0,&quot;markdown-guide&quot;],&quot;title&quot;:[0,&quot;Markdown 写作指南&quot;],&quot;dateShort&quot;:[0,&quot;12.20&quot;],&quot;pubDate&quot;:[0,&quot;2026-12-20T00:00:00.000Z&quot;]}],[0,{&quot;slug&quot;:[0,&quot;configuration-guide&quot;],&quot;title&quot;:[0,&quot;配置与部署指南&quot;],&quot;dateShort&quot;:[0,&quot;12.19&quot;],&quot;pubDate&quot;:[0,&quot;2026-12-19T00:00:00.000Z&quot;]}]]]}],[0,{&quot;name&quot;:[0,&quot;配置&quot;],&quot;fullPath&quot;:[0,&quot;指南/配置&quot;],&quot;depth&quot;:[0,1],&quot;count&quot;:[0,1],&quot;posts&quot;:[1,[[0,{&quot;slug&quot;:[0,&quot;configuration-guide&quot;],&quot;title&quot;:[0,&quot;配置与部署指南&quot;],&quot;dateShort&quot;:[0,&quot;12.19&quot;],&quot;pubDate&quot;:[0,&quot;2026-12-19T00:00:00.000Z&quot;]}]]]}],[0,{&quot;name&quot;:[0,&quot;写作&quot;],&quot;fullPath&quot;:[0,&quot;指南/写作&quot;],&quot;depth&quot;:[0,1],&quot;count&quot;:[0,1],&quot;posts&quot;:[1,[[0,{&quot;slug&quot;:[0,&quot;markdown-guide&quot;],&quot;title&quot;:[0,&quot;Markdown 写作指南&quot;],&quot;dateShort&quot;:[0,&quot;12.20&quot;],&quot;pubDate&quot;:[0,&quot;2026-12-20T00:00:00.000Z&quot;]}]]]}],[0,{&quot;name&quot;:[0,&quot;主题&quot;],&quot;fullPath&quot;:[0,&quot;指南/主题&quot;],&quot;depth&quot;:[0,1],&quot;count&quot;:[0,1],&quot;posts&quot;:[1,[[0,{&quot;slug&quot;:[0,&quot;blog-features&quot;],&quot;title&quot;:[0,&quot;博客特点与功能一览&quot;],&quot;dateShort&quot;:[0,&quot;12.21&quot;],&quot;pubDate&quot;:[0,&quot;2026-12-21T00:00:00.000Z&quot;]}]]]}]]],&quot;interests&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;gear&quot;],&quot;title&quot;:[0,&quot;设备&quot;],&quot;description&quot;:[0,&quot;示例条目：日常在用的设备清单。&quot;],&quot;icon&quot;:[0,&quot;cpu&quot;]}],[0,{&quot;id&quot;:[0,&quot;media&quot;],&quot;title&quot;:[0,&quot;书影&quot;],&quot;description&quot;:[0,&quot;示例条目：读过的书、看过的影视。&quot;],&quot;icon&quot;:[0,&quot;film&quot;]}],[0,{&quot;id&quot;:[0,&quot;music&quot;],&quot;title&quot;:[0,&quot;歌单&quot;],&quot;description&quot;:[0,&quot;示例条目：喜欢的音乐与专辑。&quot;],&quot;icon&quot;:[0,&quot;music&quot;]}],[0,{&quot;id&quot;:[0,&quot;game&quot;],&quot;title&quot;:[0,&quot;游戏&quot;],&quot;description&quot;:[0,&quot;示例条目：正在玩的游戏。&quot;],&quot;icon&quot;:[0,&quot;gamepad&quot;]}]]]}" ssr client="load" opts="{&quot;name&quot;:&quot;SiteNav&quot;,&quot;value&quot;:true}" await-children><header data-hk="s40000" class="nav-bar" data-site-header><nav aria-label="主导航" class="nav-bar__inner"><div class="nav-bar__group nav-bar__group--left"><a class="nav-bar__brand" href="/Melancholy/">Melancholy</a><div class="nav-bar__pages" data-indicator-ready="false"><span class="nav-bar__indicator" aria-hidden="true" style="transform:translateX(0px);width:0px"></span><!--$--><div data-hk="s400010" class="nav-dropdown nav-dropdown--blogs"><div class="nav-dropdown__trigger"><a data-nav-link href="/Melancholy/blogs/" aria-current="page" data-nav-current="" aria-haspopup="true" aria-expanded="false"><span>文稿</span></a></div><div class="nav-dropdown__panel" style="--panel-left:0px;--panel-translate:0px"><!--$--><div data-hk="s4000110" class="nav-dropdown__categories"><div class="nav-dropdown__category-list"><div data-hk="s40001114" class="nav-dropdown__category" data-depth="0" style="--cat-depth:0" data-preview-active=""><button data-hk="s400011150" type="button" class="nav-dropdown__category-link" aria-expanded="false"><span data-hk="s40001110" class="nav-dropdown__category-chevron" aria-hidden="true"><svg data-hk="s400011110" viewBox="0 0 12 12" width="11" height="11"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span data-hk="s40001112" class="nav-dropdown__category-name">指南</span><span data-hk="s40001113" class="nav-dropdown__category-count">3</span></button></div></div><div class="nav-dropdown__preview-pane"><section data-hk="s40001120" class="nav-dropdown__preview" data-preview-active="" aria-label="指南最近文稿"><h2><a href="/Melancholy/blogs/?category=%E6%8C%87%E5%8D%97">指南</a> · 最近</h2><ul><li data-hk="s400011210"><time datetime="2026-12-21T00:00:00.000Z">12.21</time><a href="/Melancholy/blogs/blog-features/">博客特点与功能一览</a></li><li data-hk="s400011211"><time datetime="2026-12-20T00:00:00.000Z">12.20</time><a href="/Melancholy/blogs/markdown-guide/">Markdown 写作指南</a></li><li data-hk="s400011212"><time datetime="2026-12-19T00:00:00.000Z">12.19</time><a href="/Melancholy/blogs/configuration-guide/">配置与部署指南</a></li></ul></section><section data-hk="s40001122" class="nav-dropdown__preview" aria-label="指南/配置最近文稿"><h2><a href="/Melancholy/blogs/?category=%E6%8C%87%E5%8D%97%2F%E9%85%8D%E7%BD%AE">指南/配置</a> · 最近</h2><ul><li data-hk="s400011230"><time datetime="2026-12-19T00:00:00.000Z">12.19</time><a href="/Melancholy/blogs/configuration-guide/">配置与部署指南</a></li></ul></section><section data-hk="s40001124" class="nav-dropdown__preview" aria-label="指南/写作最近文稿"><h2><a href="/Melancholy/blogs/?category=%E6%8C%87%E5%8D%97%2F%E5%86%99%E4%BD%9C">指南/写作</a> · 最近</h2><ul><li data-hk="s400011250"><time datetime="2026-12-20T00:00:00.000Z">12.20</time><a href="/Melancholy/blogs/markdown-guide/">Markdown 写作指南</a></li></ul></section><section data-hk="s40001126" class="nav-dropdown__preview" aria-label="指南/主题最近文稿"><h2><a href="/Melancholy/blogs/?category=%E6%8C%87%E5%8D%97%2F%E4%B8%BB%E9%A2%98">指南/主题</a> · 最近</h2><ul><li data-hk="s400011270"><time datetime="2026-12-21T00:00:00.000Z">12.21</time><a href="/Melancholy/blogs/blog-features/">博客特点与功能一览</a></li></ul></section></div></div><a data-hk="s4000113" class="nav-dropdown__all" href="/Melancholy/blogs/">查看全部文稿 <span><!--$-->3<!--/--> 篇</span></a><!--/--><!--$--><!--/--><!--$--><!--/--></div></div><a data-hk="s400014" data-nav-link href="/Melancholy/tags/"><span>标签</span></a><a data-hk="s400015" data-nav-link href="/Melancholy/archives/"><span>归档</span></a><div data-hk="s400016" class="nav-dropdown nav-dropdown--interests"><div class="nav-dropdown__trigger"><a data-nav-link href="/Melancholy/interests/" aria-haspopup="true" aria-expanded="false"><span>拾趣</span></a></div><div class="nav-dropdown__panel" style="--panel-left:0px;--panel-translate:0px"><!--$--><!--/--><!--$--><ul data-hk="s4000180" class="nav-dropdown__interests"><li data-hk="s40001810"><a href="/Melancholy/interests/gear/"><!--$--><svg data-hk="s4000181100" class="icon nav-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><!--/--><span><strong>设备</strong><small>示例条目：日常在用的设备清单。</small></span></a></li><li data-hk="s40001812"><a href="/Melancholy/interests/media/"><!--$--><svg data-hk="s4000181300" class="icon nav-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><!--/--><span><strong>书影</strong><small>示例条目：读过的书、看过的影视。</small></span></a></li><li data-hk="s40001814"><a href="/Melancholy/interests/music/"><!--$--><svg data-hk="s4000181500" class="icon nav-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg><!--/--><span><strong>歌单</strong><small>示例条目：喜欢的音乐与专辑。</small></span></a></li><li data-hk="s40001816"><a href="/Melancholy/interests/game/"><!--$--><svg data-hk="s4000181700" class="icon nav-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59c-.01.05-.01.1-.02.15C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.54-.6-6.58-.69-7.26-.01-.05-.01-.1-.02-.15A4 4 0 0 0 17.32 5Z"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg><!--/--><span><strong>游戏</strong><small>示例条目：正在玩的游戏。</small></span></a></li></ul><!--/--><!--$--><!--/--></div></div><div data-hk="s40001a10" class="nav-dropdown nav-dropdown--more"><div class="nav-dropdown__trigger"><a data-nav-link href="/Melancholy/friends/" aria-haspopup="true" aria-expanded="false"><span>更多</span></a></div><div class="nav-dropdown__panel" style="--panel-left:0px;--panel-translate:0px"><!--$--><!--/--><!--$--><!--/--><!--$--><ul data-hk="s40001a130" class="nav-dropdown__interests"><li data-hk="s40001a1310"><a href="/Melancholy/about/"><!--$--><svg data-hk="s40001a13110" class="icon nav-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><!--/--><span><strong>关于</strong><small>个人介绍与联系</small></span></a></li><li data-hk="s40001a1312"><a href="/Melancholy/projects/"><!--$--><svg data-hk="s40001a13130" class="icon nav-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><!--/--><span><strong>项目</strong><small>开源与日常造物</small></span></a></li><li data-hk="s40001a1314"><a href="/Melancholy/friends/"><!--$--><svg data-hk="s40001a13150" class="icon nav-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5"/></svg><!--/--><span><strong>友链</strong><small>推荐与双向友链</small></span></a></li><li data-hk="s40001a1316"><a href="/Melancholy/editor/"><!--$--><svg data-hk="s40001a13170" class="icon nav-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19 7-7-3-3-7 7-1 5 4-2Z"/><path d="m14 6 4 4M5 19l2-2"/></svg><!--/--><span><strong>写作台</strong><small>Markdown 写作与实时预览</small></span></a></li></ul><!--/--></div></div><!--/--></div></div><div class="nav-bar__group nav-bar__group--right"><div class="nav-bar__social"><a href="https://github.com/Ternitro/Melancholy" target="_blank" rel="noopener noreferrer me" title="GitHub" aria-label="GitHub"><svg data-hk="s400020" class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></div><div class="nav-bar__tools"><button type="button" title="搜索 (Ctrl/⌘ + K)" aria-label="搜索文稿"><svg data-hk="s400030" class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><div class="accent-wrap"><button type="button" aria-label="选择配色，当前原粉" title="配色：原粉" aria-haspopup="menu" aria-expanded="false"><!--$--><svg data-hk="s400040" class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-1.5a2 2 0 0 0-1.6 3.2c.4.6.1 1.3-.6 1.5-.8.2-1.5.3-2.3.3Z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8.5" r="1"/></svg><!--/--><span class="accent-switch__current" aria-hidden="true"></span></button><!--$--><!--/--></div><button type="button" role="switch" aria-checked="false" aria-label="切换亮暗主题" title="切换到暗色"><svg data-hk="s400060" class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button></div></div></nav><!--$--><!--/--></header><!--astro:end--></astro-island><main id="main" class="site-main"><astro-island uid="1oKGKh" data-solid-render-id="s5" component-url="/Melancholy/_astro/Announcement.ChQ32kmg.js" component-export="default" renderer-url="/Melancholy/_astro/client.CYPpLpIF.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Announcement&quot;,&quot;value&quot;:true}" await-children><aside data-hk="s500000" class="site-announcement" role="region" aria-label="站点公告"><div class="site-announcement__inner"><span class="site-announcement__tag">公告</span><p class="site-announcement__text">欢迎使用 Melancholy 主题模板：三篇示例文稿带你了解功能、写法与配置。</p><!--$--><a data-hk="s500001" class="site-announcement__link" href="/Melancholy/blogs/blog-features/"><!--$-->查看功能一览<!--/--><!--$--><svg data-hk="s5000020" class="icon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><!--/--></a><!--/--><!--$--><button data-hk="s500003" type="button" class="site-announcement__close" aria-label="关闭公告" title="关闭公告"><svg data-hk="s5000040" class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><!--/--></div></aside><!--astro:end--></astro-island><header class="page-header prose post-header mx-auto post-header--with-hero"><div class="post-topbar"><astro-island uid="gXzCd" data-solid-render-id="s0" component-url="/Melancholy/_astro/PostBackLink.CEKzvjE0.js" component-export="default" renderer-url="/Melancholy/_astro/client.CYPpLpIF.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;PostBackLink&quot;,&quot;value&quot;:true}" await-children><div data-hk="s00000" class="post-back-link-host"><span class="post-back-link__spacer" hidden></span><a class="post-back-link" href="/Melancholy/blogs/">← 返回文稿</a></div><!--astro:end--></astro-island><astro-island uid="1xFSzO" data-solid-render-id="s1" component-url="/Melancholy/_astro/PostActions.BGeMItVK.js" component-export="default" renderer-url="/Melancholy/_astro/client.CYPpLpIF.js" props="{&quot;src&quot;:[0,&quot;/Melancholy/blogs/blog-features.md&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;PostActions&quot;,&quot;value&quot;:true}" await-children><div data-hk="s10000" class="post-actions"><!--$--><a data-hk="s10001" class="post-action" href="/Melancholy/editor/?from=%2FMelancholy%2Fblogs%2Fblog-features.md" title="在写作台打开这篇原文">写作台打开</a><!--/--><button type="button" class="post-action" title="复制完整 Markdown 原文">复制 Markdown</button></div><!--astro:end--></astro-island></div><h1 class="sr-only">博客特点与功能一览</h1><div class="post-meta post-meta--with-cover"><div class="post-meta__row post-meta__row--dates"><span class="post-meta__stat"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>发布于 <time datetime="2026-12-21T00:00:00.000Z">2026 年 12 月 21 日</time></span></span><span class="post-meta__stat"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>更新于 <time datetime="2026-12-21T00:00:00.000Z">2026 年 12 月 21 日</time></span></span></div><div class="post-meta__row post-meta__row--stats"><span class="post-meta__stat"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><a class="post-meta__category" href="/Melancholy/blogs/?category=%E6%8C%87%E5%8D%97%2F%E4%B8%BB%E9%A2%98">指南 / 主题</a></span><span class="post-pin" title="置顶文章">置顶</span><span class="post-meta__stat"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19 7-7-3-3-7 7-1 5 4-2Z"/><path d="m14 6 4 4M5 19l2-2"/></svg><span>2066 字</span></span><span class="post-meta__stat"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>6 分钟</span></span><span class="post-meta__tags"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1.4"/></svg><span class="tag-links"><a class="tag-link" href="/Melancholy/tags/?tag=Astro">#Astro</a><a class="tag-link" href="/Melancholy/tags/?tag=SolidJS">#SolidJS</a><a class="tag-link" href="/Melancholy/tags/?tag=%E4%B8%BB%E9%A2%98%E6%A8%A1%E6%9D%BF">#主题模板</a><a class="tag-link" href="/Melancholy/tags/?tag=%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D">#功能介绍</a></span></span></div></div><section class="post-hero" aria-label="博客特点与功能一览"><img class="post-hero__image" src="/Melancholy/covers/astro-solid.svg" alt="Melancholy 主题功能一览封面" width="1200" height="675"><div class="post-hero__content"><div class="post-hero__title-row"><img class="post-hero__avatar" src="/Melancholy/avatar.svg" alt="" width="40" height="40"><p class="post-hero__title">博客特点与功能一览</p></div><p class="post-hero__subtitle">Melancholy 主题模板能做什么：静态生成、交互岛屿、全文搜索、写作台、Markdown 扩展、主题配色与部署能力。</p></div></section></header><article class="slide-enter-content prose markdown-content mx-auto post-content"><script>(function(){let e=(e,t,n)=>{let r=async()=>{await(await e())()},i=typeof t.value==`object`?t.value:void 0,a={rootMargin:i==null?void 0:i.rootMargin},o=new IntersectionObserver(e=>{for(let t of e)if(t.isIntersecting){o.disconnect(),r();break}},a);for(let e of n.children)o.observe(e)};(self.Astro||(self.Astro={})).visible=e,window.dispatchEvent(new Event(`astro:visible`))})();</script><astro-island uid="24RLHh" data-solid-render-id="s2" component-url="/Melancholy/_astro/Toc.Bk5z_A4A.js" component-export="default" renderer-url="/Melancholy/_astro/client.CYPpLpIF.js" props="{&quot;headings&quot;:[1,[[0,{&quot;depth&quot;:[0,2],&quot;slug&quot;:[0,&quot;设计思路&quot;],&quot;text&quot;:[0,&quot;设计思路&quot;]}],[0,{&quot;depth&quot;:[0,2],&quot;slug&quot;:[0,&quot;页面与内容&quot;],&quot;text&quot;:[0,&quot;页面与内容&quot;]}],[0,{&quot;depth&quot;:[0,3],&quot;slug&quot;:[0,&quot;首页&quot;],&quot;text&quot;:[0,&quot;首页&quot;]}],[0,{&quot;depth&quot;:[0,3],&quot;slug&quot;:[0,&quot;文稿标签与归档&quot;],&quot;text&quot;:[0,&quot;文稿、标签与归档&quot;]}],[0,{&quot;depth&quot;:[0,3],&quot;slug&quot;:[0,&quot;全文搜索&quot;],&quot;text&quot;:[0,&quot;全文搜索&quot;]}],[0,{&quot;depth&quot;:[0,3],&quot;slug&quot;:[0,&quot;文章页&quot;],&quot;text&quot;:[0,&quot;文章页&quot;]}],[0,{&quot;depth&quot;:[0,3],&quot;slug&quot;:[0,&quot;写作台&quot;],&quot;text&quot;:[0,&quot;写作台&quot;]}],[0,{&quot;depth&quot;:[0,3],&quot;slug&quot;:[0,&quot;拾趣项目友链与关于&quot;],&quot;text&quot;:[0,&quot;拾趣、项目、友链与关于&quot;]}],[0,{&quot;depth&quot;:[0,2],&quot;slug&quot;:[0,&quot;主题与阅读体验&quot;],&quot;text&quot;:[0,&quot;主题与阅读体验&quot;]}],[0,{&quot;depth&quot;:[0,2],&quot;slug&quot;:[0,&quot;markdown-写作能力&quot;],&quot;text&quot;:[0,&quot;Markdown 写作能力&quot;]}],[0,{&quot;depth&quot;:[0,2],&quot;slug&quot;:[0,&quot;订阅seo-与可访问性&quot;],&quot;text&quot;:[0,&quot;订阅、SEO 与可访问性&quot;]}],[0,{&quot;depth&quot;:[0,2],&quot;slug&quot;:[0,&quot;工程化&quot;],&quot;text&quot;:[0,&quot;工程化&quot;]}],[0,{&quot;depth&quot;:[0,2],&quot;slug&quot;:[0,&quot;技术栈&quot;],&quot;text&quot;:[0,&quot;技术栈&quot;]}],[0,{&quot;depth&quot;:[0,2],&quot;slug&quot;:[0,&quot;这个模板里带了什么&quot;],&quot;text&quot;:[0,&quot;这个模板里带了什么&quot;]}]]]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Toc&quot;,&quot;value&quot;:true}" await-children><aside data-hk="s200000" class="desktop-aside"><nav id="toc-sidebar" class="desktop-toc" aria-label="目录"><ul class="desktop-toc__list"><li data-hk="s20000100"><a class="toc-link" href="#设计思路" data-toc-link aria-current="true">设计思路</a><!--$--><!--/--></li><li data-hk="s20000102"><a class="toc-link" href="#页面与内容" data-toc-link>页面与内容</a><!--$--><ul data-hk="s200001030"><li data-hk="s20000103100"><a class="toc-link" href="#首页" data-toc-link>首页</a><!--$--><!--/--></li><li data-hk="s20000103102"><a class="toc-link" href="#文稿标签与归档" data-toc-link>文稿、标签与归档</a><!--$--><!--/--></li><li data-hk="s20000103104"><a class="toc-link" href="#全文搜索" data-toc-link>全文搜索</a><!--$--><!--/--></li><li data-hk="s20000103106"><a class="toc-link" href="#文章页" data-toc-link>文章页</a><!--$--><!--/--></li><li data-hk="s20000103108"><a class="toc-link" href="#写作台" data-toc-link>写作台</a><!--$--><!--/--></li><li data-hk="s2000010310a10"><a class="toc-link" href="#拾趣项目友链与关于" data-toc-link>拾趣、项目、友链与关于</a><!--$--><!--/--></li></ul><!--/--></li><li data-hk="s20000104"><a class="toc-link" href="#主题与阅读体验" data-toc-link>主题与阅读体验</a><!--$--><!--/--></li><li data-hk="s20000106"><a class="toc-link" href="#markdown-写作能力" data-toc-link>Markdown 写作能力</a><!--$--><!--/--></li><li data-hk="s20000108"><a class="toc-link" href="#订阅seo-与可访问性" data-toc-link>订阅、SEO 与可访问性</a><!--$--><!--/--></li><li data-hk="s2000010a10"><a class="toc-link" href="#工程化" data-toc-link>工程化</a><!--$--><!--/--></li><li data-hk="s2000010a12"><a class="toc-link" href="#技术栈" data-toc-link>技术栈</a><!--$--><!--/--></li><li data-hk="s2000010a14"><a class="toc-link" href="#这个模板里带了什么" data-toc-link>这个模板里带了什么</a><!--$--><!--/--></li></ul></nav></aside><div data-hk="s200002" class="mobile-toc"><!--$--><!--/--><!--$--><!--/--><button type="button" class="mobile-toc__fab" aria-label="展开阅读工具" aria-expanded="false"><svg class="mobile-toc__ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle></svg><!--$--><svg data-hk="s2000050" class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><!--/--></button></div><!--astro:end--></astro-island><p><strong>Melancholy</strong> 是一个以 <a href="https://astro.build">Astro</a> 静态生成、<a href="https://www.solidjs.com">SolidJS</a> 交互岛屿搭建的博客主题模板。页面在构建时输出纯静态 HTML，只有需要响应操作的部分才在浏览器里水合，没有服务端运行时，可以直接部署到任意静态托管。</p>
+<blockquote>
+<p>这套外观与交互设计致敬 <a href="https://github.com/wutongyuonce/YuBlog">YuBlog</a>；本站是面向主题模板重新整理过的版本，只保留介绍功能、写法与配置的示例文稿。</p>
+</blockquote>
+<h2 id="设计思路">设计思路</h2>
+<figure class="shoka-diagram shoka-diagram--mermaid" data-diagram="mermaid">
+<div class="shoka-diagram__canvas" aria-label="Mermaid 图表"></div>
+<pre class="shoka-diagram__source"><code>flowchart LR
+  MD[Markdown 文稿] --> Build[Astro 构建]
+  Build --> HTML[静态 HTML 与 RSS]
+  HTML --> Islands[SolidJS 岛屿按需水合]</code></pre>
+</figure>
+<ul>
+<li><strong>静态优先</strong>：首页、文稿列表、归档、文章正文、关于等都在构建时生成，不依赖后端接口。</li>
+<li><strong>按需交互</strong>：顶栏与搜索在加载后立即水合，热力图在主线程空闲时水合，目录与时间进度在滚动到附近时才水合。</li>
+<li><strong>变量驱动样式</strong>：没有原子化 CSS 框架，设计变量集中在 <code>src/styles/global.css</code>，主题与点缀配色靠 CSS 变量切换。</li>
+<li><strong>配置集中</strong>：站点身份、导航、页脚、功能开关都在 <code>src/config.ts</code>，内容校验交给 Astro Content Collections 的 Schema。</li>
+</ul>
+<h2 id="页面与内容">页面与内容</h2>
+<h3 id="首页">首页</h3>
+<p>首页是一张个人名片加写作概览：</p>
+<ul>
+<li>展示头像、名称、MBTI、个性签名、社交链接与 RSS 入口</li>
+<li><strong>写作热力图</strong>：按自然年展示每天的写作情况，可切换年份，悬浮或键盘聚焦查看当天文章与字数</li>
+<li><strong>时间进度</strong>：今年第几天、年度进度与今日进度，每 30 秒自动刷新</li>
+<li><strong>近期笔墨</strong>：按置顶权重与发布日期取最近若干篇，条数由 <code>SITE_FEATURES.recentWriting</code> 控制</li>
+</ul>
+<h3 id="文稿标签与归档">文稿、标签与归档</h3>
+<ul>
+<li><strong>文稿列表</strong>：卡片式展示封面、标题、摘要、分类、标签、发布日期、字数与预计阅读时间</li>
+<li><strong>多级分类</strong>：<code>category: [技术, 前端]</code> 或 <code>技术/前端</code> 都表示两级分类，父分类自动汇总子孙分类的文章</li>
+<li><strong>筛选与分页</strong>：分类、标签筛选与分页状态同步到地址栏，支持直达链接与浏览器前进后退；顶栏下拉也能按分类浏览</li>
+<li><strong>置顶</strong>：<code>pinned: true</code> 或填写数字权重，权重越大越靠前</li>
+<li><strong>标签页</strong>：汇总全部标签，可按标签筛选后分页浏览</li>
+<li><strong>归档页</strong>：按年份的时间线，展示每年文章数与分类角标</li>
+</ul>
+<h3 id="全文搜索">全文搜索</h3>
+<p>构建时由 <code>src/pages/search-index.json.ts</code> 生成一份轻量 JSON 索引，搜索引擎第一次打开弹层时才加载。按下 <code>Ctrl / ⌘ + K</code> 或点击顶栏搜索按钮唤起弹层：</p>
+<ul>
+<li>标题、标签、小标题、摘要与正文分层加权匹配</li>
+<li>多个关键词要求同时命中，结果摘出命中片段并高亮</li>
+<li>支持键盘上下选择、回车跳转与 <code>Esc</code> 关闭</li>
+</ul>
+<h3 id="文章页">文章页</h3>
+<ul>
+<li>封面、标题、发布日期、最后更新日期、分类、字数、阅读时长与置顶标记</li>
+<li>右侧<strong>目录</strong>随滚动高亮当前小节，窄屏自动收起</li>
+<li>文末提供上一篇 / 下一篇导航</li>
+<li><strong>版权卡</strong>：作者、原文链接与内容许可协议（取自 <code>SITE</code> 与 <code>CONTENT_LICENSE</code>）</li>
+<li><strong>文章操作</strong>：一键复制 Markdown 原文，或把原文送进写作台作为草稿打开</li>
+<li><strong>评论</strong>：可选的 Giscus 评论区，默认关闭，配置后按需加载</li>
+<li>只有正文确实包含数学公式时，页面才引入 KaTeX 样式与字体</li>
+</ul>
+<h3 id="写作台">写作台</h3>
+<p>打开 <code>/editor/</code>（顶栏「更多 → 写作台」）即可在浏览器里写 Markdown，预览按博客正文排版渲染：</p>
+<ul>
+<li>桌面双栏、可拖拽分栏；窄屏切换「编辑 / 预览」；支持专注模式（<code>Esc</code> 退出）</li>
+<li><code>Ctrl / ⌘ + B / I / K</code>、<code>Ctrl / ⌘ + S</code>、<code>Tab</code> 缩进等快捷键</li>
+<li><strong>文章属性面板</strong>直接改写源码里的 frontmatter，保留未知字段与注释</li>
+<li><strong>语法手册</strong>可搜索、可按分类筛选，一键把模板插入光标处</li>
+<li>多篇草稿自动保存在浏览器 <code>localStorage</code>，刷新后恢复</li>
+<li>导入小于 5 MB 的 UTF-8 Markdown 文件；复制完整 Markdown 或下载 <code>.md</code></li>
+<li>已发布文章在构建时额外输出原文 <code>/blogs/&#x3C;slug>.md</code> 端点，供「复制 Markdown / 写作台打开」读取</li>
+</ul>
+<p>写作台只在浏览器端渲染与存储，<strong>不会直接改动磁盘文件</strong>；要保存成文章，请把下载的 <code>.md</code> 放进 <code>src/content/blogs/</code>。</p>
+<h3 id="拾趣项目友链与关于">拾趣、项目、友链与关于</h3>
+<ul>
+<li><strong>拾趣</strong>：设备、书影、歌单、游戏等自定分类，每个分类是一篇 Markdown，支持封面卡片墙与图标映射</li>
+<li><strong>项目页</strong>：按分类分组的卡片，由 <code>src/data/projects.ts</code> 驱动</li>
+<li><strong>友链页</strong>：分组卡片、申请步骤与站点信息模板，由 <code>src/data/friends.ts</code> 驱动</li>
+<li><strong>关于页</strong>：<code>src/content/pages/about.md</code>，支持完整 Markdown 与扩展语法</li>
+<li><strong>404 页</strong>与跳转正文链接等无障碍细节</li>
+</ul>
+<h2 id="主题与阅读体验">主题与阅读体验</h2>
+<ul>
+<li><strong>亮 / 暗主题</strong>：默认跟随系统，手动切换后记在本地；首屏前内联脚本确定主题，避免闪烁</li>
+<li><strong>五套点缀配色</strong>：原粉、紫罗兰、深紫、雾蓝、松绿，在 <code>src/config.ts</code> 的 <code>ACCENT_PALETTES</code> 与 <code>global.css</code> 中对应</li>
+<li><strong>View Transitions</strong>：支持的浏览器里，亮暗切换以点击位置为圆心扩散；尊重 <code>prefers-reduced-motion</code></li>
+<li><strong>响应式</strong>：手机、平板与宽屏三档布局，宽屏时两侧给目录留出空间，正文保持舒适版心</li>
+<li><strong>排版</strong>：中文正文、标题、引用、表格、代码块与提示块各有一套样式，媒体可以适度突破版心</li>
+</ul>
+<h2 id="markdown-写作能力">Markdown 写作能力</h2>
+<p>基础语法来自 CommonMark 与 GFM，扩展语法由 <code>src/lib/markdown/shoka.ts</code> 在解析前预处理，<strong>每一项都可以在 <code>MARKDOWN_FEATURES</code> 里单独开关</strong>：</p>
+<table>
+<thead>
+<tr>
+<th align="left">类别</th>
+<th align="left">能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">GFM</td>
+<td align="left">表格、任务清单、删除线、自动链接</td>
+</tr>
+<tr>
+<td align="left">代码高亮</td>
+<td align="left">Expressive Code，GitHub Dark 配色、标题栏与复制按钮</td>
+</tr>
+<tr>
+<td align="left">数学公式</td>
+<td align="left"><code>$...$</code> 行内公式与 <code>$$...$$</code> 独立公式，构建时由 KaTeX 渲染</td>
+</tr>
+<tr>
+<td align="left">图表</td>
+<td align="left">Mermaid 流程图 / 时序图，AntV Infographic 信息图，浏览器端按需加载</td>
+</tr>
+<tr>
+<td align="left">链接卡片</td>
+<td align="left">独占一段的链接自动抓取 Open Graph 生成预览卡片；<code>{% links %}</code> 手写友链卡片</td>
+</tr>
+<tr>
+<td align="left">内容块</td>
+<td align="left">六种提醒块、折叠块、标签卡</td>
+</tr>
+<tr>
+<td align="left">文字特效</td>
+<td align="left">下划线、波浪线、着重点、高亮、上下标、彩色文字、标签与按键</td>
+</tr>
+<tr>
+<td align="left">互动</td>
+<td align="left">隐藏文字、注音、单选 / 多选 / 判断 / 填空练习题</td>
+</tr>
+<tr>
+<td align="left">媒体与卡片</td>
+<td align="left">音频、视频；<code>{% showcase %}</code> 方形 / 2:3 海报 / 16:9 横图的封面卡片墙</td>
+</tr>
+</tbody>
+</table>
+<p>写法示例与完整字段见 <a href="/Melancholy/blogs/markdown-guide/">Markdown 写作指南</a>。</p>
+<h2 id="订阅seo-与可访问性">订阅、SEO 与可访问性</h2>
+<ul>
+<li><strong>RSS</strong>：<code>/rss.xml</code> 输出全文，正文渲染失败时退回摘要</li>
+<li><strong>Sitemap</strong>：构建时生成 <code>sitemap-index.xml</code></li>
+<li><strong>页面元信息</strong>：canonical、Open Graph、Twitter Card、<code>robots.txt</code>、语言与作者</li>
+<li><strong>搜索索引</strong>：<code>/search-index.json</code> 只包含已发布文章</li>
+<li><strong>可访问性</strong>：跳到正文链接、键盘焦点管理、语义化标签、<code>aria</code> 标注、<code>prefers-reduced-motion</code></li>
+</ul>
+<h2 id="工程化">工程化</h2>
+<ul>
+<li><strong>TypeScript strict</strong>：<code>pnpm check</code> 同时检查类型与 Astro 模板</li>
+<li><strong>Prettier</strong>：统一格式，CI 中执行 <code>pnpm format:check</code></li>
+<li><strong>GitHub Actions</strong>：内置 CI（格式、检查、构建）与 GitHub Pages 部署工作流</li>
+<li><strong>可配置扩展</strong>：Giscus 评论、Umami 统计、顶部公告、页脚分组、演示资产生成与字体子集化</li>
+<li><strong>内容 Schema</strong>：frontmatter 字段类型写错会在构建时直接报错</li>
+</ul>
+<h2 id="技术栈">技术栈</h2>
+<table>
+<thead>
+<tr>
+<th align="left">类别</th>
+<th align="left">选型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">框架</td>
+<td align="left">Astro 7（静态输出）</td>
+</tr>
+<tr>
+<td align="left">交互</td>
+<td align="left">SolidJS 1.9（<code>@astrojs/solid-js</code> 岛屿）</td>
+</tr>
+<tr>
+<td align="left">内容</td>
+<td align="left">Astro Content Collections（Markdown / MDX）</td>
+</tr>
+<tr>
+<td align="left">代码高亮</td>
+<td align="left">astro-expressive-code（构建时）；highlight.js（写作台预览）</td>
+</tr>
+<tr>
+<td align="left">数学公式</td>
+<td align="left">remark-math + rehype-katex（构建时）；marked-katex-extension（写作台预览）</td>
+</tr>
+<tr>
+<td align="left">写作台</td>
+<td align="left">marked + DOMPurify（仅 <code>/editor/</code> 加载）</td>
+</tr>
+<tr>
+<td align="left">图表</td>
+<td align="left">mermaid、@antv/infographic（按需动态加载）</td>
+</tr>
+<tr>
+<td align="left">订阅 / 地图</td>
+<td align="left">@astrojs/rss、@astrojs/sitemap</td>
+</tr>
+<tr>
+<td align="left">语言与工具</td>
+<td align="left">TypeScript、pnpm、Prettier</td>
+</tr>
+</tbody>
+</table>
+<h2 id="这个模板里带了什么">这个模板里带了什么</h2>
+<p>模板只附带三篇示例文稿，方便先了解再替换：</p>
+<ol>
+<li><a href="/Melancholy/blogs/blog-features/">博客特点与功能一览</a>（本篇）</li>
+<li><a href="/Melancholy/blogs/markdown-guide/">Markdown 写作指南</a>：文章属性与全部正文语法</li>
+<li><a href="/Melancholy/blogs/configuration-guide/">配置与部署指南</a>：站点配置、内容数据与上线步骤</li>
+</ol>
+<p>搭建自己的博客时，把这三篇和「拾趣」「项目」「友链」「关于」里的示例数据换成自己的内容即可。</p></article><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><astro-island uid="ZCaPWK" data-solid-render-id="s3" component-url="/Melancholy/_astro/ContentEnhance.BhRRtEdB.js" component-export="default" renderer-url="/Melancholy/_astro/client.CYPpLpIF.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;ContentEnhance&quot;,&quot;value&quot;:true}"></astro-island><section class="post-copyright" aria-label="版权信息"><p class="post-copyright__title">博客特点与功能一览</p><p>本文作者：<a href="/Melancholy/about/">Melancholy</a> · 发布于 2026 年 12 月 21 日</p><p>版权声明：本文采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>许可协议，转载请注明出处。</p><p>永久链接：<a href="https://ternitro.github.io/Melancholy/blogs/blog-features/">https://ternitro.github.io/Melancholy/blogs/blog-features/</a></p></section><nav class="post-nav" aria-label="上下篇"><span class="post-nav__spacer"></span><a class="post-nav__item post-nav__item--next" href="/Melancholy/blogs/markdown-guide/"><span class="post-nav__label">下一篇 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="post-nav__title">Markdown 写作指南</span></a></nav></main><footer class="site-footer slide-enter" style="--enter-stage: 5"><div class="site-footer__inner"><span class="site-footer__group"><span class="site-footer__muted">© 2026</span> <a class="footer-link" href="/Melancholy/">Melancholy</a></span><span class="site-footer__mark" aria-hidden="true">·</span><span class="site-footer__group"><span class="site-footer__muted">Built with</span> <a class="footer-link" href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> <span>&amp;</span> <a class="footer-link" href="https://www.solidjs.com" target="_blank" rel="noopener noreferrer">SolidJS</a></span><span class="site-footer__mark" aria-hidden="true">·</span><span class="site-footer__group"><a class="footer-link" href="/Melancholy/rss.xml">RSS</a></span></div></footer><script>
+      document.addEventListener(
+        'pointerdown',
+        function () {
+          document.documentElement.dataset.inputMethod = 'pointer'
+        },
+        { capture: true },
+      )
+      document.addEventListener(
+        'keydown',
+        function (event) {
+          if (
+            !event.metaKey &&
+            !event.ctrlKey &&
+            !event.altKey &&
+            !['Shift', 'Control', 'Alt', 'Meta'].includes(event.key)
+          ) {
+            delete document.documentElement.dataset.inputMethod
+          }
+        },
+        { capture: true },
+      )
+    </script></body></html>
