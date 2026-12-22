@@ -1219,6 +1219,17 @@ header.nav-bar .nav-dropdown--more .nav-dropdown__panel {
   --gap: 2px;
   --gutter: 1.25rem;
   margin-top: 2.75rem;
+  /* 让网格按实际容器宽度缩放，避免容器略窄时最右侧几列被裁掉 */
+  container-type: inline-size;
+}
+@media (max-width: 480px) {
+  .writing-heatmap {
+    --gutter: 0.75rem;
+    --gap: 1px;
+  }
+  .writing-heatmap__month-track span {
+    font-size: 0.55rem;
+  }
 }
 .writing-heatmap__single-year {
   margin: 0;
@@ -1344,6 +1355,8 @@ header.nav-bar .nav-dropdown--more .nav-dropdown__panel {
   font-variant-numeric: tabular-nums;
 }
 .writing-heatmap__scroll {
+  /* 53 列 + 间距 + 左侧星期留白正好填满容器；窄屏时格子等比例缩小，最多 10px */
+  --cell: clamp(3px, calc((100cqi - var(--gutter) - 6px - 52 * var(--gap)) / 53), 10px);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
