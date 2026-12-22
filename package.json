@@ -46,20 +46,20 @@
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@astrojs/solid-js": "^7.1.6",
+    "@astrojs/solid-js": "^8.0.1",
     "astro": "^7.5.2",
     "astro-expressive-code": "^0.44.4",
     "dompurify": "^3.5.1",
     "highlight.js": "^11.13.0",
-    "katex": "^0.16.47",
+    "katex": "^0.19.1",
     "marked": "^18.4.2",
     "marked-katex-extension": "^5.1.13",
-    "mermaid": "^11.17.2",
+    "mermaid": "^13.0.0",
     "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
-    "solid-js": "^1.9.21",
+    "solid-js": "^2.0.5",
     "unified": "^11.0.5"
   },
   "devDependencies": {
@@ -67,6 +67,6 @@
     "@types/mdast": "^4.0.4",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   }
 }
