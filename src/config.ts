@@ -106,7 +106,7 @@ export type AuthorLink = {
 }
 
 export const AUTHOR_LINKS: AuthorLink[] = [
-  { label: 'GitHub', href: 'https://github.com/Ternitro', icon: 'github' },
+  { label: 'GitHub', href: 'https://github.com/Ternitro/Melancholy', icon: 'github' },
   { label: '邮箱', href: 'mailto:iiieta@qq.com', icon: 'mail' },
   { label: 'RSS', href: withBase('/rss.xml'), icon: 'rss' },
 ]
